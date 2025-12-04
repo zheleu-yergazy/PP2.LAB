@@ -26,10 +26,13 @@ def add_or_update():
 
 def add_list():
     names = ["Aruzhan", "Samat", "John"]
-    phones = ["12345", "abc123", "777777"] 
-    cursor.execute("CALL add_users_list(%s, %s)", (names, phones))
-    result = cursor.fetchone()[0]
-    print("Неверные:", result)
+    phones = ["12345", "abc123", "777777"]
+    
+    cursor.execute("CALL add_users_list(%s, %s, NULL)", (names, phones))
+    connection.commit()
+    
+    print("Процедура выполнена")
+
 
 
 def show_page():
